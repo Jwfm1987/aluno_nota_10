@@ -1,0 +1,495 @@
+[
+  {
+    "id": "alinhamento_estrategico",
+    "ordem": "01",
+    "titulo": "Alinhamento Estratégico",
+    "subtitulo": "Definir por que o setor existe e quais decisões ele vai apoiar",
+    "icone": "🎯",
+    "cor": "#f97316",
+    "resumo": "Conecta a Inteligência de Mercado à estratégia da empresa, aos objetivos da diretoria e às decisões críticas do negócio.",
+    "conceito": "Antes de montar dashboards, contratar analistas ou comprar ferramentas, a empresa precisa definir claramente o propósito do setor. A área deve apoiar decisões estratégicas, comerciais e operacionais com dados, análises e recomendações acionáveis. No varejo alimentar, isso pode envolver expansão de lojas, precificação, comportamento do consumidor, concorrência, ruptura, sortimento, margem, categorias, campanhas e oportunidades regionais.",
+    "atividades": [
+      "Entrevistar diretoria, comercial, compras, operações, marketing, logística e financeiro.",
+      "Mapear as principais decisões que precisam de dados e análises.",
+      "Definir quais problemas o setor deve resolver nos primeiros meses.",
+      "Priorizar temas estratégicos: expansão, concorrência, preço, sortimento, shopper, categorias, margem ou abastecimento.",
+      "Definir o patrocinador executivo da área.",
+      "Criar uma visão clara do papel da Inteligência de Mercado dentro da empresa."
+    ],
+    "indicadores": [
+      "Decisões críticas mapeadas",
+      "Áreas internas atendidas",
+      "Prioridades estratégicas definidas",
+      "Nível de patrocínio",
+      "Clareza do escopo inicial"
+    ],
+    "ferramentas": [
+      "Entrevistas com stakeholders",
+      "Matriz de priorização",
+      "Mapa de decisões",
+      "SWOT do negócio",
+      "OKRs estratégicos",
+      "Workshop executivo"
+    ],
+    "entregaveis": [
+      "Documento de propósito da área",
+      "Mapa de stakeholders",
+      "Prioridades dos primeiros 90 dias",
+      "Lista de decisões apoiadas"
+    ],
+    "exemplo": "A diretoria de uma rede de supermercados define que o setor deve apoiar inicialmente três frentes: monitoramento de concorrentes, análise de categorias e estudos para expansão de lojas.",
+    "riscos": [
+      "Criar a área sem patrocínio da liderança.",
+      "Confundir Inteligência de Mercado com simples emissão de relatórios.",
+      "Atender muitas demandas ao mesmo tempo sem foco.",
+      "Não conectar a área às decisões reais do negócio."
+    ],
+    "proxima": "diagnostico_maturidade"
+  },
+  {
+    "id": "diagnostico_maturidade",
+    "ordem": "02",
+    "titulo": "Diagnóstico de Maturidade",
+    "subtitulo": "Entender o ponto de partida em dados, processos e cultura analítica",
+    "icone": "🔎",
+    "cor": "#0ea5e9",
+    "resumo": "Avalia como a empresa usa dados hoje, quais informações existem e quais lacunas impedem uma gestão mais inteligente.",
+    "conceito": "O diagnóstico de maturidade mostra a distância entre a situação atual e o modelo desejado. Ele avalia pessoas, processos, dados, sistemas, rotinas de decisão e cultura analítica. Muitas empresas têm dados no ERP, em planilhas e sistemas de venda, mas não conseguem transformá-los em decisões consistentes.",
+    "atividades": [
+      "Levantar quais sistemas e bases de dados a empresa utiliza.",
+      "Avaliar qualidade, atualização e confiabilidade dos dados.",
+      "Mapear relatórios existentes e quem os produz.",
+      "Identificar decisões tomadas por intuição, urgência ou pressão comercial.",
+      "Avaliar competências analíticas da equipe.",
+      "Classificar a maturidade atual em níveis: inicial, estruturado, integrado, preditivo ou avançado."
+    ],
+    "indicadores": [
+      "Bases disponíveis",
+      "Relatórios manuais",
+      "Tempo para gerar análises",
+      "Confiabilidade dos dados",
+      "Sistemas integrados",
+      "Nível de maturidade analítica"
+    ],
+    "ferramentas": [
+      "Assessment de maturidade",
+      "Inventário de dados",
+      "Mapa de sistemas",
+      "Matriz de dores analíticas",
+      "Entrevistas internas",
+      "Análise de qualidade de dados"
+    ],
+    "entregaveis": [
+      "Relatório de maturidade atual",
+      "Mapa das fontes de dados",
+      "Lista de lacunas críticas",
+      "Prioridades de melhoria"
+    ],
+    "exemplo": "A empresa descobre que possui dados de vendas por loja e SKU, mas as análises de preço e concorrência são feitas manualmente em planilhas, sem histórico estruturado e sem conexão com margem e ruptura.",
+    "riscos": [
+      "Ignorar problemas de qualidade de dados.",
+      "Comprar ferramentas antes de entender as necessidades.",
+      "Subestimar a dependência de planilhas manuais.",
+      "Não mapear quem usa e quem produz cada informação."
+    ],
+    "proxima": "escopo_governanca"
+  },
+  {
+    "id": "escopo_governanca",
+    "ordem": "03",
+    "titulo": "Escopo e Governança",
+    "subtitulo": "Definir responsabilidades, regras, prioridades e modelo de atendimento",
+    "icone": "🧭",
+    "cor": "#8b5cf6",
+    "resumo": "Define o que o setor vai fazer, o que não vai fazer, como as demandas serão priorizadas e quais regras organizam a relação com as áreas internas.",
+    "conceito": "Governança evita que a área vire um balcão de pedidos de planilhas. O setor precisa ter escopo, critérios de priorização, rituais de trabalho, donos de informação e regras claras de atendimento. Também define o nível de autonomia da área e como os indicadores oficiais serão validados.",
+    "atividades": [
+      "Definir escopo de atuação da Inteligência de Mercado.",
+      "Separar demandas estratégicas, táticas e operacionais.",
+      "Criar critérios de priorização de solicitações.",
+      "Definir SLA para relatórios recorrentes e análises especiais.",
+      "Definir responsáveis por dados, validações e indicadores oficiais.",
+      "Criar comitês ou rituais de acompanhamento com as áreas."
+    ],
+    "indicadores": [
+      "Demandas atendidas no prazo",
+      "Tempo médio de resposta",
+      "Retrabalho",
+      "Aderência ao calendário",
+      "Satisfação das áreas atendidas"
+    ],
+    "ferramentas": [
+      "RACI",
+      "SLA de atendimento",
+      "Backlog de demandas",
+      "Comitê de inteligência",
+      "Calendário analítico",
+      "Política de indicadores oficiais"
+    ],
+    "entregaveis": [
+      "Charter da área",
+      "Modelo de governança",
+      "Matriz RACI",
+      "Fluxo de priorização",
+      "Calendário de reuniões e entregas"
+    ],
+    "exemplo": "A área define que relatórios de venda e margem serão semanais, análises de concorrência quinzenais e estudos de expansão passarão por comitê mensal com diretoria.",
+    "riscos": [
+      "Atender qualquer solicitação sem critério.",
+      "Produzir análises que não são usadas.",
+      "Falta de dono para indicadores críticos.",
+      "Conflito entre áreas por divergência de números."
+    ],
+    "proxima": "estrutura_equipe"
+  },
+  {
+    "id": "estrutura_equipe",
+    "ordem": "04",
+    "titulo": "Estrutura e Equipe",
+    "subtitulo": "Definir papéis, competências e modelo de organização da área",
+    "icone": "👥",
+    "cor": "#22c55e",
+    "resumo": "Define quem fará parte do setor, quais funções serão necessárias e quais competências analíticas, comerciais e tecnológicas a equipe precisa desenvolver.",
+    "conceito": "Um setor de Inteligência de Mercado exige perfis complementares. Não basta ter alguém que saiba mexer em planilhas; é necessário combinar visão de negócio, análise de dados, comunicação executiva, conhecimento de mercado e domínio das ferramentas.",
+    "atividades": [
+      "Definir cargos e responsabilidades da área.",
+      "Identificar competências técnicas e de negócio necessárias.",
+      "Definir se a estrutura será centralizada, descentralizada ou híbrida.",
+      "Avaliar necessidade de contratar, treinar ou realocar pessoas.",
+      "Criar trilha de desenvolvimento da equipe.",
+      "Definir rotina de interação com compras, comercial, marketing e operações."
+    ],
+    "indicadores": [
+      "Analistas por frente",
+      "Capacidade de atendimento",
+      "Horas em tarefas manuais",
+      "Proficiência em BI e dados",
+      "Treinamentos concluídos",
+      "Produtividade analítica"
+    ],
+    "ferramentas": [
+      "Organograma",
+      "Descrição de cargos",
+      "Matriz de competências",
+      "Plano de capacitação",
+      "Rotina semanal",
+      "Avaliação de produtividade"
+    ],
+    "entregaveis": [
+      "Organograma do setor",
+      "Descrição dos papéis",
+      "Plano de contratação ou capacitação",
+      "Matriz de competências",
+      "Rotina de trabalho"
+    ],
+    "exemplo": "Uma rede regional inicia com um coordenador de inteligência, um analista de BI e um analista de mercado. O coordenador prioriza demandas; o BI estrutura dashboards; o analista acompanha concorrência e categorias.",
+    "riscos": [
+      "Contratar perfil técnico sem visão de negócio.",
+      "Depender de uma única pessoa.",
+      "Criar área grande antes de provar valor.",
+      "Falta de comunicação com áreas usuárias."
+    ],
+    "proxima": "dados_tecnologia"
+  },
+  {
+    "id": "dados_tecnologia",
+    "ordem": "05",
+    "titulo": "Dados e Tecnologia",
+    "subtitulo": "Organizar bases, sistemas, integrações e ferramentas analíticas",
+    "icone": "💻",
+    "cor": "#ef4444",
+    "resumo": "Estrutura a base tecnológica: dados confiáveis, ferramentas de BI, automações, integrações e ambiente seguro para análise.",
+    "conceito": "Inteligência de Mercado depende de dados consistentes. A tecnologia deve permitir coletar, tratar, cruzar e visualizar informações de vendas, estoque, margem, clientes, concorrentes, mercado, pesquisas e indicadores externos. A empresa pode começar com ERP, planilhas estruturadas e Power BI, evoluindo depois para banco de dados, automação em Python e data warehouse.",
+    "atividades": [
+      "Definir fontes de dados internas e externas.",
+      "Criar padrão de coleta, tratamento e atualização dos dados.",
+      "Escolher ferramentas de BI, banco de dados e automação.",
+      "Integrar dados de venda, estoque, margem, preço e cadastro.",
+      "Criar indicadores oficiais e dicionário de dados.",
+      "Automatizar relatórios repetitivos."
+    ],
+    "indicadores": [
+      "Atualização dos dados",
+      "Bases integradas",
+      "Tempo de geração de relatórios",
+      "Erros de cadastro",
+      "Relatórios automatizados",
+      "Confiabilidade dos indicadores"
+    ],
+    "ferramentas": [
+      "Power BI",
+      "Excel estruturado",
+      "Python",
+      "SQL",
+      "ERP",
+      "Data warehouse",
+      "APIs",
+      "Dicionário de dados"
+    ],
+    "entregaveis": [
+      "Inventário de bases",
+      "Modelo de dados inicial",
+      "Dicionário de indicadores",
+      "Dashboards prioritários",
+      "Plano de automação"
+    ],
+    "exemplo": "A empresa conecta dados de venda, estoque e cadastro em um painel de Power BI, permitindo acompanhar margem, ruptura, giro e venda por loja, categoria, fornecedor e SKU.",
+    "riscos": [
+      "Criar dashboards com dados inconsistentes.",
+      "Ter muitos relatórios e poucos insights.",
+      "Depender de atualização manual sem controle.",
+      "Não padronizar conceitos como venda, margem, ruptura e estoque."
+    ],
+    "proxima": "processos_metodologias"
+  },
+  {
+    "id": "processos_metodologias",
+    "ordem": "06",
+    "titulo": "Processos e Metodologias",
+    "subtitulo": "Criar métodos para transformar dados em inteligência acionável",
+    "icone": "⚙️",
+    "cor": "#14b8a6",
+    "resumo": "Define como a área vai coletar dados, analisar informações, gerar hipóteses, validar conclusões e entregar recomendações.",
+    "conceito": "Inteligência de Mercado não é apenas mostrar números. A área precisa de método para transformar dados em leitura de cenário, identificação de causas, oportunidades e recomendações práticas. Isso inclui metodologias de análise de concorrência, pesquisa de mercado, categorias, shopper, expansão, precificação e sortimento.",
+    "atividades": [
+      "Definir processo de análise: problema, dados, hipótese, causa, recomendação e plano de ação.",
+      "Criar metodologia de monitoramento de concorrentes.",
+      "Criar rotina de análise de categoria, preço, margem e ruptura.",
+      "Definir modelos de pesquisa com clientes e lojas.",
+      "Padronizar apresentações executivas.",
+      "Criar templates de estudos e relatórios."
+    ],
+    "indicadores": [
+      "Análises com recomendação",
+      "Ações geradas",
+      "Tempo de ciclo da análise",
+      "Precisão das hipóteses",
+      "Reutilização de templates",
+      "Qualidade percebida"
+    ],
+    "ferramentas": [
+      "PDCA",
+      "5 Porquês",
+      "Análise SWOT",
+      "Benchmarking",
+      "Pesquisa de shopper",
+      "Análise de cesta",
+      "ABC/XYZ",
+      "Storytelling com dados"
+    ],
+    "entregaveis": [
+      "Metodologia padrão de análise",
+      "Templates de relatórios",
+      "Modelo de pesquisa",
+      "Fluxo de análise concorrencial",
+      "Manual de recomendações"
+    ],
+    "exemplo": "Ao identificar queda de venda em uma categoria, a área cruza preço, ruptura, estoque, concorrência e exposição, concluindo que a causa principal era falha de disponibilidade em SKUs líderes.",
+    "riscos": [
+      "Apresentar dados sem interpretação.",
+      "Fazer análises sem padronização.",
+      "Confundir correlação com causa.",
+      "Não transformar conclusão em recomendação acionável."
+    ],
+    "proxima": "produtos_inteligencia"
+  },
+  {
+    "id": "produtos_inteligencia",
+    "ordem": "07",
+    "titulo": "Produtos de Inteligência",
+    "subtitulo": "Definir entregas recorrentes: painéis, relatórios, estudos e alertas",
+    "icone": "📊",
+    "cor": "#eab308",
+    "resumo": "Define os produtos que a área entregará, como dashboards, boletins, estudos, mapas de oportunidade e alertas executivos.",
+    "conceito": "Produtos de inteligência são as entregas tangíveis do setor. Eles podem ser recorrentes ou sob demanda, operacionais ou estratégicos, simples ou avançados. O mais importante é que cada produto tenha público, objetivo, periodicidade, indicador, recomendação e decisão associada.",
+    "atividades": [
+      "Definir quais dashboards serão criados primeiro.",
+      "Criar relatórios executivos de mercado, categoria, concorrência e performance.",
+      "Definir periodicidade de cada entrega.",
+      "Criar alertas para rupturas, queda de venda, perda de margem ou variação de preço.",
+      "Separar produtos estratégicos, táticos e operacionais.",
+      "Validar se cada entrega gera decisão ou ação."
+    ],
+    "indicadores": [
+      "Produtos ativos",
+      "Uso dos dashboards",
+      "Acessos aos relatórios",
+      "Decisões apoiadas",
+      "Alertas tratados",
+      "Redução de relatórios manuais"
+    ],
+    "ferramentas": [
+      "Dashboard executivo",
+      "Boletim de mercado",
+      "Mapa de oportunidades",
+      "Radar concorrencial",
+      "Relatório de categorias",
+      "Alertas automatizados",
+      "One-page report"
+    ],
+    "entregaveis": [
+      "Portfólio de produtos",
+      "Dashboards prioritários",
+      "Relatórios recorrentes",
+      "Modelo de alerta executivo",
+      "Calendário de publicações"
+    ],
+    "exemplo": "A área cria três produtos iniciais: painel semanal de performance por categoria, radar quinzenal de concorrência e relatório mensal de oportunidades comerciais.",
+    "riscos": [
+      "Criar muitos dashboards sem uso real.",
+      "Entregar relatórios longos e pouco objetivos.",
+      "Não definir público-alvo.",
+      "Focar em aparência visual e esquecer a recomendação."
+    ],
+    "proxima": "insights_decisao"
+  },
+  {
+    "id": "insights_decisao",
+    "ordem": "08",
+    "titulo": "Insights e Tomada de Decisão",
+    "subtitulo": "Transformar análises em decisões, ações e aprendizado organizacional",
+    "icone": "💡",
+    "cor": "#6366f1",
+    "resumo": "Faz a Inteligência de Mercado deixar de ser informativa e passar a influenciar decisões concretas da empresa.",
+    "conceito": "O valor da Inteligência de Mercado aparece quando suas análises mudam decisões. Um insight relevante mostra uma oportunidade, explica uma causa ou alerta para um risco, sempre conectado a uma recomendação prática. Para isso, a área precisa participar de fóruns de decisão e acompanhar se as ações recomendadas foram executadas.",
+    "atividades": [
+      "Participar de reuniões estratégicas e táticas.",
+      "Apresentar análises com mensagem executiva clara.",
+      "Gerar recomendações baseadas em evidências.",
+      "Priorizar oportunidades por impacto e esforço.",
+      "Acompanhar ações aprovadas pelas áreas.",
+      "Registrar aprendizados e resultados."
+    ],
+    "indicadores": [
+      "Recomendações aprovadas",
+      "Ações executadas",
+      "Impacto financeiro estimado",
+      "Ganho de margem",
+      "Redução de ruptura",
+      "Aumento de venda",
+      "Satisfação da diretoria"
+    ],
+    "ferramentas": [
+      "Storytelling com dados",
+      "Matriz impacto x esforço",
+      "Business case",
+      "Plano de ação 5W2H",
+      "Comitê de decisão",
+      "Ata de recomendações"
+    ],
+    "entregaveis": [
+      "Recomendações executivas",
+      "Plano de ação priorizado",
+      "Business cases",
+      "Registro de decisões apoiadas",
+      "Relatório de impacto"
+    ],
+    "exemplo": "A análise mostra que uma categoria tem alta venda, mas margem abaixo do potencial. A recomendação é ajustar sortimento premium, rever descontos promocionais e negociar verba com fornecedores estratégicos.",
+    "riscos": [
+      "Gerar bons estudos, mas não participar das decisões.",
+      "Apresentar análises técnicas demais.",
+      "Não acompanhar recomendações.",
+      "Gerar insights sem estimar impacto."
+    ],
+    "proxima": "piloto_implantacao"
+  },
+  {
+    "id": "piloto_implantacao",
+    "ordem": "09",
+    "titulo": "Piloto e Implantação",
+    "subtitulo": "Começar pequeno, provar valor e escalar gradualmente",
+    "icone": "🚀",
+    "cor": "#ec4899",
+    "resumo": "Inicia a operação com escopo controlado, entrega resultados rápidos e ganha credibilidade para ampliar a atuação.",
+    "conceito": "Uma boa implantação não precisa começar grande. O ideal é iniciar com pilotos bem definidos, gerar resultados visíveis e depois expandir. Pilotos reduzem risco, permitem aprendizado rápido e ajudam a convencer a organização sobre o valor da área.",
+    "atividades": [
+      "Escolher uma frente piloto de alto impacto e viabilidade.",
+      "Definir metas de curto prazo para 30, 60 e 90 dias.",
+      "Criar primeiras entregas analíticas.",
+      "Testar rituais de governança e atendimento.",
+      "Coletar feedback dos usuários internos.",
+      "Ajustar metodologia antes de escalar."
+    ],
+    "indicadores": [
+      "Entregas concluídas",
+      "Tempo até primeira entrega de valor",
+      "Ações tomadas",
+      "Feedback das áreas",
+      "Impacto estimado",
+      "Escalabilidade do modelo"
+    ],
+    "ferramentas": [
+      "Plano de 90 dias",
+      "MVP analítico",
+      "Kanban de demandas",
+      "Checkpoint semanal",
+      "Pesquisa de feedback",
+      "Lições aprendidas"
+    ],
+    "entregaveis": [
+      "Plano piloto",
+      "Primeiros dashboards",
+      "Primeiros relatórios executivos",
+      "Resultados do piloto",
+      "Plano de expansão"
+    ],
+    "exemplo": "A empresa escolhe a categoria Café para o piloto. Em 90 dias, a área analisa preço, margem, ruptura, sortimento e concorrência, gerando ações para aumentar margem e reduzir ruptura.",
+    "riscos": [
+      "Tentar implantar tudo ao mesmo tempo.",
+      "Escolher piloto sem relevância estratégica.",
+      "Não definir meta clara.",
+      "Escalar antes de corrigir dados e processos."
+    ],
+    "proxima": "mensuracao_melhoria"
+  },
+  {
+    "id": "mensuracao_melhoria",
+    "ordem": "10",
+    "titulo": "Mensuração e Melhoria Contínua",
+    "subtitulo": "Medir impacto, ajustar prioridades e evoluir a maturidade da área",
+    "icone": "📈",
+    "cor": "#84cc16",
+    "resumo": "Mede se o setor realmente gera valor e define os próximos ciclos de evolução em processos, pessoas, dados e tecnologia.",
+    "conceito": "A Inteligência de Mercado precisa provar valor. A área deve acompanhar não apenas quantos relatórios entregou, mas quais decisões apoiou, quais ações gerou e qual impacto trouxe para venda, margem, competitividade, eficiência e satisfação das áreas. Essa etapa fecha o ciclo e permite evoluir a maturidade do setor.",
+    "atividades": [
+      "Definir indicadores de valor da área.",
+      "Medir impacto das recomendações aprovadas.",
+      "Revisar portfólio de relatórios e dashboards.",
+      "Eliminar entregas que não geram decisão.",
+      "Avaliar satisfação das áreas internas.",
+      "Atualizar roadmap de evolução da Inteligência de Mercado."
+    ],
+    "indicadores": [
+      "Impacto financeiro estimado",
+      "Decisões apoiadas",
+      "Ações implementadas",
+      "Redução de tempo analítico",
+      "Satisfação dos usuários",
+      "Maturidade analítica",
+      "ROI da área"
+    ],
+    "ferramentas": [
+      "Dashboard de valor",
+      "PDCA",
+      "Roadmap de maturidade",
+      "Pesquisa interna",
+      "Revisão trimestral de portfólio",
+      "OKRs da área"
+    ],
+    "entregaveis": [
+      "Relatório de impacto",
+      "Painel de indicadores da área",
+      "Roadmap de evolução",
+      "Plano de melhoria contínua",
+      "Revisão de prioridades"
+    ],
+    "exemplo": "Após seis meses, a empresa mede que as análises de preço e concorrência apoiaram ajustes que melhoraram margem em categorias selecionadas e reduziram rupturas em itens de alto giro.",
+    "riscos": [
+      "Medir apenas volume de relatórios.",
+      "Não conectar inteligência a resultado financeiro.",
+      "Manter produtos analíticos que ninguém usa.",
+      "Não evoluir metodologia, dados e ferramentas."
+    ],
+    "proxima": "alinhamento_estrategico"
+  }
+]
