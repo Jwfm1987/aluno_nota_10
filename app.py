@@ -116,38 +116,641 @@ def yt(subject, title):
     q2=urllib.parse.quote(f"7º ano {subject} {title} exercícios")
     return [{"titulo":"YouTube: aula explicativa","url":f"https://www.youtube.com/results?search_query={q1}"},{"titulo":"YouTube: revisão e exercícios","url":f"https://www.youtube.com/results?search_query={q2}"}]
 
-EXACT_MATERIAL = {
-    "Idade Média e feudalismo": [
-        ("Contexto inicial", "A Idade Média foi um longo período da história europeia estudado, em geral, entre a queda do Império Romano do Ocidente e o início da Idade Moderna. Nesse período, muitas regiões da Europa se organizaram em torno do campo, da terra, da religião cristã e de relações de dependência entre grupos sociais."),
-        ("O que era o feudalismo", "Feudalismo foi uma forma de organização social, política e econômica baseada principalmente na posse da terra. A riqueza vinha da produção agrícola, e a vida se concentrava nos feudos, grandes propriedades rurais que reuniam moradia, áreas de plantio, bosques, moinhos, igrejas e espaços de trabalho."),
-        ("Sociedade feudal", "A sociedade feudal era hierarquizada. O clero cuidava da vida religiosa e influenciava a cultura; a nobreza possuía terras e exercia poder militar; os servos trabalhavam na agricultura e sustentavam grande parte da economia. A mobilidade social era pequena, ou seja, era difícil mudar de posição social."),
-        ("Relações de dependência", "Senhores feudais ofereciam proteção e o uso da terra, enquanto os servos deviam trabalho, parte da produção e várias obrigações. Entre nobres também existiam relações de suserania e vassalagem, baseadas em fidelidade, proteção e serviços militares."),
-        ("Como estudar o tema", "Ao estudar feudalismo, procure responder: quem tinha a terra? quem trabalhava? quem protegia? quem rezava? como a economia funcionava? Essas perguntas ajudam a entender a lógica do mundo feudal sem decorar apenas nomes."),
-        ("Exemplo para fixar", "Imagine um feudo como uma grande comunidade rural. O servo plantava, colhia e pagava obrigações. O senhor controlava a terra e oferecia proteção. A Igreja organizava a vida religiosa e influenciava valores, festas, calendário e educação. Esse exemplo mostra como economia, política e religião estavam ligadas."),
-    ],
-    "Território brasileiro e regionalização": [
-        ("Ideia central", "Território é uma área apropriada, administrada e organizada por uma sociedade. No caso do Brasil, o território nacional é formado por estados, municípios, Distrito Federal, fronteiras, redes de transporte, cidades, áreas rurais, rios, biomas e diferentes formas de ocupação."),
-        ("O que é regionalizar", "Regionalizar significa dividir um espaço em regiões para compreender melhor suas características. Uma região pode ser definida por critérios naturais, econômicos, sociais, culturais, políticos ou históricos. Por isso, o Brasil pode ser regionalizado de mais de uma forma."),
-        ("Por que existem várias regionalizações", "A divisão do IBGE em Norte, Nordeste, Centro-Oeste, Sudeste e Sul é muito usada para estatísticas e políticas públicas. Mas existem outras propostas, como as regiões geoeconômicas e os 4 Brasis, que ajudam a enxergar desigualdades, fluxos econômicos e diferenças na ocupação do território."),
-        ("Como estudar o tema", "Não memorize apenas mapas. Compare os critérios usados em cada proposta: uma regionalização pode priorizar limites oficiais; outra pode destacar economia; outra pode observar redes, infraestrutura e concentração técnica."),
-    ],
-}
-SUBJECT_GUIDES = {
-    "portugues": ("Em Língua Portuguesa, estudar este tema significa observar como os textos produzem sentido. O aluno deve ler com atenção, identificar pistas no enunciado, perceber quem fala, para quem fala, com qual finalidade e de que maneira as escolhas de palavras mudam a interpretação.", "Um bom leitor não apenas copia informações: ele localiza dados explícitos, faz inferências, compara ideias e justifica respostas com trechos ou evidências do texto."),
-    "matematica": ("Em Matemática, o conteúdo deve ser estudado por meio de conceitos, exemplos e problemas. O mais importante é compreender o raciocínio: quais dados aparecem, qual operação faz sentido e como conferir se a resposta é coerente.", "Sempre que resolver uma questão, escreva o caminho usado. Isso ajuda a perceber erros, organizar o pensamento e evitar decorar fórmulas sem entender quando aplicá-las."),
-    "ciencias": ("Em Ciências, o tema deve ser entendido a partir da observação de fenômenos, relações de causa e consequência e exemplos do cotidiano. O aluno deve perguntar: o que acontece, por que acontece e como isso interfere na vida e no ambiente?", "A aprendizagem fica mais forte quando o estudante liga o conceito a situações reais, como saúde, energia, água, alimentação, corpo humano, tecnologia e sustentabilidade."),
-    "historia": ("Em História, o conteúdo deve ser estudado como processo. Isso significa compreender mudanças, permanências, causas, consequências, grupos sociais envolvidos e diferentes pontos de vista.", "Evite decorar datas isoladas. Use a linha do tempo para entender a ordem dos acontecimentos, mas relacione cada evento ao contexto social, econômico, político e cultural."),
-    "geografia": ("Em Geografia, o tema deve ser estudado observando o espaço geográfico: território, paisagem, lugar, região, redes, natureza, economia e sociedade. O aluno deve relacionar mapas, dados e exemplos do cotidiano.", "Procure perceber que cada fenômeno tem localização, distribuição e relação com outros fenômenos. Cidades, regiões, população, clima, economia e transporte estão conectados."),
-    "ingles": ("Em Língua Inglesa, o objetivo é desenvolver compreensão e comunicação gradual. O aluno deve observar palavras conhecidas, cognatos, imagens, contexto e estruturas simples para entender mensagens.", "Não é necessário traduzir palavra por palavra. O mais importante é compreender a ideia geral, reconhecer vocabulário útil e praticar frases curtas com sentido."),
-    "arte": ("Em Arte, o estudo envolve criação, leitura de imagens, percepção estética, cultura e expressão. O aluno deve observar formas, cores, sons, gestos, movimentos, símbolos e contextos culturais.", "Arte não é apenas desenho: envolve artes visuais, música, dança, teatro, patrimônio, identidade e diferentes formas de expressar ideias e sentimentos."),
-    "educacao_fisica": ("Em Educação Física, o conteúdo envolve corpo, movimento, saúde, cultura, cooperação e respeito. O aluno deve compreender regras, estratégias, capacidades físicas e atitudes éticas nas práticas corporais.", "O objetivo não é apenas vencer jogos, mas participar, aprender, cuidar do corpo, respeitar diferenças e compreender o movimento como parte da cultura."),
-}
+MATERIAL_DIDATICO = {'Leitura e interpretação de textos': [('Introdução ao assunto',
+                                        'Interpretar um texto é compreender o que ele diz claramente e também o que ele sugere. O leitor '
+                                        'precisa observar tema, informações principais, finalidade, ponto de vista e pistas deixadas pelo '
+                                        'autor.'),
+                                       ('Tópicos principais',
+                                        'Tema, ideia principal, informações explícitas, inferências, finalidade, interlocutor e ponto de '
+                                        'vista.'),
+                                       ('Desenvolvimento do conteúdo',
+                                        'Informação explícita aparece escrita diretamente. Inferência é uma conclusão construída a partir '
+                                        'de pistas. A finalidade mostra para que o texto foi produzido: informar, convencer, emocionar, '
+                                        'orientar ou divertir.'),
+                                       ('Exemplo para entender melhor',
+                                        'Se um texto diz que as ruas ficaram alagadas após horas de chuva, a informação explícita é o '
+                                        'alagamento; uma inferência possível é que houve dificuldade de circulação.'),
+                                       ('Resumo para revisar',
+                                        'Leia o texto inteiro, marque palavras importantes, diferencie fato e opinião e confirme se a '
+                                        'resposta está apoiada no próprio texto.')],
+ 'Gêneros jornalísticos e informativos': [('Introdução ao assunto',
+                                           'Gêneros jornalísticos são textos produzidos para informar a sociedade sobre acontecimentos e '
+                                           'temas de interesse público. Eles circulam em jornais, revistas, sites, televisão, rádio e '
+                                           'redes sociais.'),
+                                          ('Tópicos principais',
+                                           'Notícia, reportagem, entrevista, manchete, lead, fonte, fato, opinião e linguagem objetiva.'),
+                                          ('Desenvolvimento do conteúdo',
+                                           'A notícia relata um fato recente e responde perguntas como o quê, quem, quando, onde, como e '
+                                           'por quê. A reportagem aprofunda o assunto, trazendo dados, entrevistas, imagens e contexto.'),
+                                          ('Exemplo para entender melhor',
+                                           "A manchete 'Chuvas fortes atingem o Recife' informa um fato. Já a frase 'a situação revela "
+                                           "descaso' traz uma avaliação, aproximando-se da opinião."),
+                                          ('Resumo para revisar',
+                                           'Identifique o fato principal, observe a fonte, diferencie notícia e reportagem e separe '
+                                           'informação de opinião.')],
+ 'Conto, crônica e narrativa': [('Introdução ao assunto',
+                                 'Narrativas contam acontecimentos vividos por personagens em determinado tempo e espaço. Contos e '
+                                 'crônicas são gêneros narrativos, mas têm extensão, ritmo e objetivos diferentes.'),
+                                ('Tópicos principais', 'Narrador, personagem, enredo, conflito, tempo, espaço, clímax e desfecho.'),
+                                ('Desenvolvimento do conteúdo',
+                                 'O conto costuma ter enredo concentrado, poucos personagens e conflito bem definido. A crônica geralmente '
+                                 'parte de situações do cotidiano e pode provocar humor, crítica ou reflexão.'),
+                                ('Exemplo para entender melhor',
+                                 'Uma crônica sobre uma fila de ônibus pode transformar uma cena comum em reflexão sobre pressa, '
+                                 'convivência ou desigualdade.'),
+                                ('Resumo para revisar',
+                                 'Pergunte: quem narra, quem participa, onde acontece, quando acontece, qual é o conflito e como '
+                                 'termina.')],
+ 'Argumentação e opinião': [('Introdução ao assunto',
+                             'Argumentar é defender uma ideia usando justificativas. Em textos de opinião, o autor apresenta uma tese e '
+                             'procura convencer o leitor por meio de argumentos.'),
+                            ('Tópicos principais',
+                             'Tese, argumento, evidência, exemplo, fato, opinião, causa, consequência e contra-argumento.'),
+                            ('Desenvolvimento do conteúdo',
+                             'Uma tese é a ideia principal defendida. Um argumento explica por que essa ideia faz sentido. Evidências, '
+                             'como dados, exemplos e fatos, tornam o argumento mais forte.'),
+                            ('Exemplo para entender melhor',
+                             'Tese: a leitura deve ser incentivada. Argumento: ler amplia vocabulário e melhora interpretação. Exemplo: '
+                             'projetos de biblioteca aumentam contato com livros.'),
+                            ('Resumo para revisar',
+                             'Localize a tese, confira os argumentos e veja se a conclusão retoma a ideia principal.')],
+ 'Classes de palavras no texto': [('Introdução ao assunto',
+                                   'As classes de palavras ajudam a entender como as frases são construídas e como o sentido é formado no '
+                                   'texto.'),
+                                  ('Tópicos principais',
+                                   'Substantivo, adjetivo, verbo, advérbio, pronome, artigo, numeral, preposição e conjunção.'),
+                                  ('Desenvolvimento do conteúdo',
+                                   'Cada classe exerce uma função. Substantivos nomeiam; adjetivos caracterizam; verbos indicam ação ou '
+                                   'estado; advérbios modificam sentidos; pronomes evitam repetições; conjunções ligam ideias.'),
+                                  ('Exemplo para entender melhor',
+                                   "Na frase 'A jovem atleta correu rapidamente', 'atleta' é substantivo, 'jovem' é adjetivo, 'correu' é "
+                                   "verbo e 'rapidamente' é advérbio."),
+                                  ('Resumo para revisar', 'Observe a palavra no contexto e pergunte qual função ela exerce na frase.')],
+ 'Sujeito, predicado e concordância': [('Introdução ao assunto',
+                                        'A oração geralmente apresenta sujeito e predicado. O sujeito indica de quem ou do que se fala; o '
+                                        'predicado informa algo sobre esse sujeito.'),
+                                       ('Tópicos principais',
+                                        'Sujeito simples, composto, oculto, predicado, concordância verbal e concordância nominal.'),
+                                       ('Desenvolvimento do conteúdo',
+                                        'Concordância verbal ocorre quando o verbo se ajusta ao sujeito. Concordância nominal ocorre '
+                                        'quando artigos, adjetivos e numerais concordam com o substantivo em gênero e número.'),
+                                       ('Exemplo para entender melhor',
+                                        "Em 'Os alunos estudaram', o sujeito é 'Os alunos' e o verbo está no plural para concordar com "
+                                        'ele.'),
+                                       ('Resumo para revisar',
+                                        'Encontre o verbo, identifique o sujeito e confira se nomes e verbos concordam corretamente.')],
+ 'Coesão, coerência e pontuação': [('Introdução ao assunto',
+                                    'Um texto precisa de ligação entre as partes e sentido geral. Coesão é a conexão entre palavras e '
+                                    'frases; coerência é a lógica das ideias.'),
+                                   ('Tópicos principais',
+                                    'Conectivos, pronomes, progressão textual, repetição, vírgula, ponto final, dois-pontos, travessão e '
+                                    'interrogação.'),
+                                   ('Desenvolvimento do conteúdo',
+                                    "Conectivos como 'mas', 'porque', 'portanto' e 'além disso' mostram relações entre ideias. A pontuação "
+                                    'organiza pausas, sentidos e intenções.'),
+                                   ('Exemplo para entender melhor',
+                                    "A frase 'Vamos comer, crianças' é muito diferente de 'Vamos comer crianças'. A vírgula altera "
+                                    'completamente o sentido.'),
+                                   ('Resumo para revisar',
+                                    'Verifique se as ideias estão em ordem, se os conectivos fazem sentido e se a pontuação orienta a '
+                                    'leitura.')],
+ 'Produção textual e reescrita': [('Introdução ao assunto',
+                                   'Produzir texto é planejar, escrever, revisar e melhorar. A qualidade do texto depende de objetivo, '
+                                   'leitor, gênero e organização das ideias.'),
+                                  ('Tópicos principais',
+                                   'Planejamento, introdução, desenvolvimento, conclusão, parágrafo, revisão, reescrita e adequação ao '
+                                   'gênero.'),
+                                  ('Desenvolvimento do conteúdo',
+                                   'A reescrita permite melhorar clareza, pontuação, argumentos, ortografia e ligação entre ideias. Um bom '
+                                   'texto raramente nasce pronto na primeira versão.'),
+                                  ('Exemplo para entender melhor',
+                                   'Para escrever sobre uso do celular na escola, o aluno pode apresentar o tema, defender uma posição, '
+                                   'usar exemplos e concluir retomando a ideia principal.'),
+                                  ('Resumo para revisar',
+                                   'Confira se respondeu ao tema, se há começo, meio e fim, e se a linguagem combina com o gênero '
+                                   'pedido.')],
+ 'Números inteiros e reta numérica': [('Introdução ao assunto',
+                                       'Números inteiros incluem positivos, negativos e zero. Eles aparecem em temperatura, saldo '
+                                       'bancário, altitude, andares e pontuações.'),
+                                      ('Tópicos principais',
+                                       'Reta numérica, comparação, ordem, módulo, oposto, adição e subtração com sinais.'),
+                                      ('Desenvolvimento do conteúdo',
+                                       'Na reta numérica, os valores aumentam para a direita e diminuem para a esquerda. O oposto de +5 é '
+                                       '-5. O módulo representa distância até o zero.'),
+                                      ('Exemplo para entender melhor',
+                                       'Se a temperatura estava em -2°C e subiu 5°C, chegou a 3°C: -2 + 5 = 3.'),
+                                      ('Resumo para revisar',
+                                       'Desenhe a reta, observe o sentido do deslocamento e compare a posição dos números.')],
+ 'Frações, decimais e equivalência': [('Introdução ao assunto',
+                                       'Frações representam partes de um todo ou comparações entre quantidades. Decimais são outra forma '
+                                       'de representar partes, como décimos e centésimos.'),
+                                      ('Tópicos principais',
+                                       'Numerador, denominador, frações equivalentes, simplificação, comparação, decimal e reta numérica.'),
+                                      ('Desenvolvimento do conteúdo',
+                                       'Frações equivalentes têm o mesmo valor, embora usem números diferentes. 1/2, 2/4 e 0,5 representam '
+                                       'a mesma quantidade.'),
+                                      ('Exemplo para entender melhor',
+                                       'Se uma pizza tem 8 pedaços e 4 foram comidos, a fração comida é 4/8, equivalente a 1/2.'),
+                                      ('Resumo para revisar',
+                                       'Identifique o todo, veja em quantas partes foi dividido e simplifique quando possível.')],
+ 'Razão, proporção e escala': [('Introdução ao assunto',
+                                'Razão compara duas grandezas. Proporção é a igualdade entre razões. Escala relaciona medidas de desenho, '
+                                'mapa ou planta com medidas reais.'),
+                               ('Tópicos principais', 'Razão, proporção, regra de três, escala numérica, escala gráfica, mapas e plantas.'),
+                               ('Desenvolvimento do conteúdo',
+                                'Quando duas grandezas variam proporcionalmente, é possível encontrar valores desconhecidos mantendo a '
+                                'mesma relação. Em mapas, escala 1:100.000 significa que 1 cm representa 100.000 cm reais.'),
+                               ('Exemplo para entender melhor',
+                                'Se 2 cadernos custam R$ 10, 4 cadernos custam R$ 20, mantendo a proporção.'),
+                               ('Resumo para revisar',
+                                'Identifique as grandezas, mantenha unidades compatíveis e verifique se há proporcionalidade.')],
+ 'Porcentagem e educação financeira': [('Introdução ao assunto',
+                                        'Porcentagem representa partes de 100 e aparece em descontos, juros, pesquisas, notas, promoções e '
+                                        'planejamento financeiro.'),
+                                       ('Tópicos principais',
+                                        'Percentual, fração, decimal, desconto, acréscimo, juros simples, consumo consciente e comparação '
+                                        'de preços.'),
+                                       ('Desenvolvimento do conteúdo',
+                                        '20% significa 20 em cada 100, ou 0,20. Em finanças, porcentagem ajuda a avaliar preços, '
+                                        'economias, aumentos e dívidas.'),
+                                       ('Exemplo para entender melhor',
+                                        'Um produto de R$ 200 com 10% de desconto fica R$ 20 mais barato, custando R$ 180.'),
+                                       ('Resumo para revisar',
+                                        'Calcule primeiro o valor percentual e depois some ou subtraia conforme o problema.')],
+ 'Equações do 1º grau': [('Introdução ao assunto',
+                          'Equações do 1º grau são igualdades com uma incógnita. Resolver é descobrir o valor que torna a sentença '
+                          'verdadeira.'),
+                         ('Tópicos principais', 'Incógnita, igualdade, membros, operações inversas, isolamento do x e verificação.'),
+                         ('Desenvolvimento do conteúdo',
+                          'A equação funciona como uma balança: o que se faz de um lado também deve ser feito do outro. Usamos operações '
+                          'inversas para isolar a incógnita.'),
+                         ('Exemplo para entender melhor', 'Em x + 7 = 15, subtraímos 7 dos dois lados e encontramos x = 8.'),
+                         ('Resumo para revisar', 'Isole a incógnita, calcule com atenção e substitua o resultado para conferir.')],
+ 'Ângulos, polígonos e construções': [('Introdução ao assunto',
+                                       'Geometria estuda formas, medidas e relações espaciais. Ângulos e polígonos aparecem em objetos, '
+                                       'construções, pisos, mapas e desenhos.'),
+                                      ('Tópicos principais',
+                                       'Ângulo reto, agudo, obtuso, triângulos, quadriláteros, polígonos, vértices, lados e diagonais.'),
+                                      ('Desenvolvimento do conteúdo',
+                                       'Polígono é uma figura plana fechada formada por segmentos de reta. Ângulos indicam a abertura '
+                                       'entre semirretas e são medidos em graus.'),
+                                      ('Exemplo para entender melhor',
+                                       'Uma porta aberta forma um ângulo com a parede; um campo de futebol pode ser representado por um '
+                                       'retângulo.'),
+                                      ('Resumo para revisar',
+                                       'Conte lados e vértices, observe ângulos e use régua ou transferidor quando necessário.')],
+ 'Perímetro, área e volume': [('Introdução ao assunto',
+                               'Perímetro, área e volume são medidas usadas para descrever figuras e objetos. Perímetro mede contorno; '
+                               'área mede superfície; volume mede espaço ocupado.'),
+                              ('Tópicos principais',
+                               'Unidades de medida, perímetro, área de figuras planas, volume de sólidos e conversões.'),
+                              ('Desenvolvimento do conteúdo',
+                               'Para calcular perímetro, somamos os lados. Para área, usamos fórmulas conforme a figura. Para volume de '
+                               'bloco retangular, multiplicamos comprimento, largura e altura.'),
+                              ('Exemplo para entender melhor', 'Um terreno de 10 m por 5 m tem perímetro 30 m e área 50 m².'),
+                              ('Resumo para revisar',
+                               'Observe se o problema pede contorno, superfície ou espaço interno e use a unidade correta.')],
+ 'Estatística, gráficos e probabilidade': [('Introdução ao assunto',
+                                            'Estatística organiza e interpreta dados. Probabilidade estuda chances de ocorrência de '
+                                            'eventos.'),
+                                           ('Tópicos principais',
+                                            'Tabelas, gráficos, média, mediana, moda, frequência, chance, evento e casos possíveis.'),
+                                           ('Desenvolvimento do conteúdo',
+                                            'Média é a soma dos valores dividida pela quantidade. Moda é o valor que mais aparece. Mediana '
+                                            'é o valor central com os dados em ordem.'),
+                                           ('Exemplo para entender melhor',
+                                            'Nas notas 6, 7 e 8, a média é 7. Em uma moeda, a chance de sair cara é 1 em 2.'),
+                                           ('Resumo para revisar',
+                                            'Leia título, legenda e escala do gráfico; organize dados antes de calcular.')],
+ 'Matéria e transformações': [('Introdução ao assunto',
+                               'Matéria é tudo que tem massa e ocupa espaço. Ela forma objetos, água, ar, alimentos, seres vivos e '
+                               'materiais do cotidiano.'),
+                              ('Tópicos principais',
+                               'Substâncias, misturas, propriedades, estados físicos, transformação física e transformação química.'),
+                              ('Desenvolvimento do conteúdo',
+                               'Transformação física muda forma ou estado, mas não cria nova substância. Transformação química forma novas '
+                               'substâncias, como na queima ou ferrugem.'),
+                              ('Exemplo para entender melhor',
+                               'Gelo derretendo continua sendo água, portanto é transformação física. Papel queimando forma novas '
+                               'substâncias, sendo transformação química.'),
+                              ('Resumo para revisar', 'Pergunte se surgiu nova substância para diferenciar fenômeno físico e químico.')],
+ 'Máquinas simples e formas de energia': [('Introdução ao assunto',
+                                           'Máquinas simples facilitam tarefas como levantar, cortar, puxar ou mover objetos. Elas ajudam '
+                                           'a usar força de modo mais eficiente.'),
+                                          ('Tópicos principais',
+                                           'Alavanca, roldana, plano inclinado, roda e eixo, força, trabalho e transformação de energia.'),
+                                          ('Desenvolvimento do conteúdo',
+                                           'Alavancas ampliam ou direcionam força; roldanas ajudam a levantar; planos inclinados reduzem '
+                                           'esforço em subidas. Em todos os casos, há uso de energia.'),
+                                          ('Exemplo para entender melhor',
+                                           'Uma rampa permite subir uma caixa com menos força do que levantá-la verticalmente.'),
+                                          ('Resumo para revisar',
+                                           'Identifique a máquina simples, a força aplicada e a transformação de energia envolvida.')],
+ 'Calor, temperatura e equilíbrio térmico': [('Introdução ao assunto',
+                                              'Temperatura mede o grau de agitação das partículas. Calor é energia térmica em '
+                                              'transferência de um corpo mais quente para outro mais frio.'),
+                                             ('Tópicos principais',
+                                              'Calor, temperatura, condução, convecção, irradiação, equilíbrio térmico, isolantes e '
+                                              'condutores.'),
+                                             ('Desenvolvimento do conteúdo',
+                                              'Quando corpos com temperaturas diferentes entram em contato, trocam calor até o equilíbrio '
+                                              'térmico. Metais conduzem calor bem; madeira e plástico conduzem menos.'),
+                                             ('Exemplo para entender melhor',
+                                              'Uma colher de metal esquenta em uma panela por condução; o ar quente subindo é convecção.'),
+                                             ('Resumo para revisar',
+                                              'Não confunda calor com temperatura: calor é transferência de energia; temperatura é '
+                                              'medida.')],
+ 'Ecossistemas e relações ecológicas': [('Introdução ao assunto',
+                                         'Ecossistema é o conjunto de seres vivos e componentes não vivos de um ambiente, como água, luz, '
+                                         'solo e temperatura.'),
+                                        ('Tópicos principais',
+                                         'Produtores, consumidores, decompositores, cadeia alimentar, teia alimentar, habitat, nicho e '
+                                         'equilíbrio.'),
+                                        ('Desenvolvimento do conteúdo',
+                                         'Produtores fabricam alimento; consumidores se alimentam de outros seres; decompositores reciclam '
+                                         'matéria orgânica. Essas relações mantêm o fluxo de energia.'),
+                                        ('Exemplo para entender melhor',
+                                         'Capim, gafanhoto, sapo e cobra podem formar uma cadeia alimentar simples.'),
+                                        ('Resumo para revisar', 'Identifique quem produz, quem consome e quem decompõe.')],
+ 'Biodiversidade, biomas e conservação': [('Introdução ao assunto',
+                                           'Biodiversidade é a variedade de seres vivos, ambientes e relações ecológicas. O Brasil possui '
+                                           'grande diversidade de biomas.'),
+                                          ('Tópicos principais',
+                                           'Amazônia, Cerrado, Caatinga, Mata Atlântica, Pantanal, Pampa, conservação e impactos '
+                                           'ambientais.'),
+                                          ('Desenvolvimento do conteúdo',
+                                           'Cada bioma tem clima, vegetação, fauna e formas de ocupação próprias. A perda de '
+                                           'biodiversidade afeta água, solo, clima e cadeias alimentares.'),
+                                          ('Exemplo para entender melhor',
+                                           'O desmatamento da Mata Atlântica reduz habitat, aumenta erosão e ameaça nascentes.'),
+                                          ('Resumo para revisar',
+                                           'Associe cada bioma às suas características e aos principais impactos humanos.')],
+ 'Saúde, saneamento e doenças': [('Introdução ao assunto',
+                                  'Saúde envolve bem-estar físico, mental e social. Saneamento básico é essencial para prevenir doenças e '
+                                  'melhorar a qualidade de vida.'),
+                                 ('Tópicos principais',
+                                  'Água tratada, esgoto, lixo, drenagem, higiene, vacinação, vetores e doenças transmissíveis.'),
+                                 ('Desenvolvimento do conteúdo',
+                                  'Sem saneamento, aumentam riscos de diarreia, verminoses, leptospirose e dengue. Vacinação e higiene '
+                                  'também reduzem transmissão de doenças.'),
+                                 ('Exemplo para entender melhor', 'Água parada favorece o mosquito Aedes aegypti, transmissor da dengue.'),
+                                 ('Resumo para revisar', 'Relacione doença, forma de transmissão, prevenção e condições de saneamento.')],
+ 'Corpo humano e integração dos sistemas': [('Introdução ao assunto',
+                                             'O corpo humano funciona pela integração de sistemas. Digestão, respiração, circulação, '
+                                             'movimento e controle nervoso atuam juntos.'),
+                                            ('Tópicos principais',
+                                             'Sistemas digestório, respiratório, circulatório, locomotor e nervoso; nutrientes, oxigênio e '
+                                             'energia.'),
+                                            ('Desenvolvimento do conteúdo',
+                                             'O digestório transforma alimentos em nutrientes; o respiratório capta oxigênio; o '
+                                             'circulatório transporta substâncias; o locomotor permite movimento; o nervoso coordena '
+                                             'ações.'),
+                                            ('Exemplo para entender melhor',
+                                             'Durante uma corrida, respiração e batimentos aumentam para levar oxigênio e energia aos '
+                                             'músculos.'),
+                                            ('Resumo para revisar', 'Estude os sistemas conectados, não como partes isoladas.')],
+ 'Sustentabilidade e consumo responsável': [('Introdução ao assunto',
+                                             'Sustentabilidade é usar recursos naturais com responsabilidade, pensando no presente e nas '
+                                             'próximas gerações.'),
+                                            ('Tópicos principais',
+                                             'Consumo consciente, reciclagem, reutilização, redução de lixo, água, energia e impactos '
+                                             'ambientais.'),
+                                            ('Desenvolvimento do conteúdo',
+                                             'Consumir de modo responsável envolve evitar desperdício, escolher melhor, reutilizar '
+                                             'materiais e reduzir resíduos. Ações individuais e políticas públicas se complementam.'),
+                                            ('Exemplo para entender melhor',
+                                             'Usar garrafa reutilizável, separar resíduos e economizar energia são práticas sustentáveis.'),
+                                            ('Resumo para revisar', 'Relacione hábitos cotidianos aos impactos ambientais e sociais.')],
+ 'Idade Média e feudalismo': [('Introdução ao assunto',
+                               'A Idade Média europeia foi marcada pela vida rural, pelo poder da terra e pela influência da Igreja.'),
+                              ('Tópicos principais', 'Feudo, clero, nobreza, servos, suserania, vassalagem e economia agrária.'),
+                              ('Desenvolvimento do conteúdo',
+                               'O feudalismo organizava a sociedade em grupos hierarquizados. Senhores controlavam terras; servos '
+                               'trabalhavam e pagavam obrigações; o clero orientava a vida religiosa e cultural.'),
+                              ('Exemplo para entender melhor', 'Um feudo reunia campos, moradias, igreja, moinho e áreas de produção.'),
+                              ('Resumo para revisar',
+                               'Revise quem trabalhava, quem possuía terras, quem protegia e quem exercia influência religiosa.')],
+ 'Mundo islâmico, comércio e cultura': [('Introdução ao assunto',
+                                         'O mundo islâmico surgiu no século VII e se expandiu por várias regiões, formando redes '
+                                         'comerciais e culturais.'),
+                                        ('Tópicos principais',
+                                         'Islamismo, Maomé, Alcorão, expansão, cidades, comércio, ciência e trocas culturais.'),
+                                        ('Desenvolvimento do conteúdo',
+                                         'Cidades islâmicas conectavam rotas entre Oriente e Ocidente. Estudiosos desenvolveram '
+                                         'matemática, medicina, astronomia e traduções de textos antigos.'),
+                                        ('Exemplo para entender melhor', 'Bagdá e Córdoba foram importantes centros urbanos e culturais.'),
+                                        ('Resumo para revisar', 'Relacione religião, comércio, cidades e conhecimento.')],
+ 'Renascimento comercial e urbano': [('Introdução ao assunto',
+                                      'Na Baixa Idade Média, o comércio cresceu e as cidades ganharam importância.'),
+                                     ('Tópicos principais', 'Burgos, burguesia, feiras, moeda, bancos, rotas e corporações de ofício.'),
+                                     ('Desenvolvimento do conteúdo',
+                                      'O crescimento das trocas comerciais fortaleceu artesãos, comerciantes e banqueiros, modificando a '
+                                      'economia rural feudal.'),
+                                     ('Exemplo para entender melhor', 'Feiras medievais reuniam mercadores de várias regiões.'),
+                                     ('Resumo para revisar', 'Revise como comércio e cidades transformaram a sociedade medieval.')],
+ 'Estados modernos e absolutismo': [('Introdução ao assunto',
+                                     'Estados modernos surgiram com a centralização do poder nas monarquias europeias.'),
+                                    ('Tópicos principais', 'Monarquia, absolutismo, impostos, exército, burocracia e mercantilismo.'),
+                                    ('Desenvolvimento do conteúdo',
+                                     'Reis fortaleceram administrações, cobraram impostos, criaram exércitos e reduziram poderes locais da '
+                                     'nobreza.'),
+                                    ('Exemplo para entender melhor', 'Luís XIV simboliza o poder real concentrado.'),
+                                    ('Resumo para revisar', 'Relacione absolutismo à centralização política.')],
+ 'Grandes navegações e expansão marítima': [('Introdução ao assunto',
+                                             'As navegações dos séculos XV e XVI ampliaram contatos entre continentes e rotas comerciais.'),
+                                            ('Tópicos principais',
+                                             'Caravelas, bússola, astrolábio, especiarias, Portugal, Espanha e colonização.'),
+                                            ('Desenvolvimento do conteúdo',
+                                             'Europeus buscavam novas rotas comerciais. As viagens geraram trocas, exploração, conflitos e '
+                                             'colonização.'),
+                                            ('Exemplo para entender melhor', 'A chegada portuguesa às Américas integra esse processo.'),
+                                            ('Resumo para revisar', 'Revise interesses econômicos, tecnologias e consequências.')],
+ 'Povos indígenas e diversidade nas Américas': [('Introdução ao assunto',
+                                                 'Antes dos europeus, as Américas eram habitadas por povos indígenas muito diversos.'),
+                                                ('Tópicos principais',
+                                                 'Território, cultura, agricultura, caça, pesca, aldeias, impérios, resistência e '
+                                                 'memória.'),
+                                                ('Desenvolvimento do conteúdo',
+                                                 'Havia sociedades nômades, agrícolas e grandes impérios. Cada povo possuía línguas, '
+                                                 'crenças e formas próprias de organização.'),
+                                                ('Exemplo para entender melhor',
+                                                 'Astecas, incas, tupis e guaranis mostram essa diversidade.'),
+                                                ('Resumo para revisar', 'Fale em povos indígenas no plural e evite generalizações.')],
+ 'Colonização portuguesa no Brasil': [('Introdução ao assunto',
+                                       'A colonização portuguesa envolveu exploração econômica, ocupação territorial e conflitos.'),
+                                      ('Tópicos principais',
+                                       'Pau-brasil, capitanias, governo-geral, engenho, açúcar, plantation e trabalho escravizado.'),
+                                      ('Desenvolvimento do conteúdo',
+                                       'Portugal organizou a colônia para gerar riqueza, especialmente com a produção açucareira no '
+                                       'Nordeste.'),
+                                      ('Exemplo para entender melhor',
+                                       'O engenho reunia canaviais, casa-grande, senzala, capela e moenda.'),
+                                      ('Resumo para revisar', 'Relacione colonização a economia, poder e trabalho.')],
+ 'Escravidão, resistência e cultura afro-brasileira': [('Introdução ao assunto',
+                                                        'A escravidão africana marcou profundamente a formação histórica do Brasil.'),
+                                                       ('Tópicos principais',
+                                                        'Tráfico atlântico, trabalho escravizado, senzala, resistência, quilombos e '
+                                                        'cultura afro-brasileira.'),
+                                                       ('Desenvolvimento do conteúdo',
+                                                        'Pessoas escravizadas resistiram por fugas, quilombos, revoltas, preservação '
+                                                        'cultural e redes de solidariedade.'),
+                                                       ('Exemplo para entender melhor',
+                                                        'O Quilombo dos Palmares é exemplo de resistência coletiva.'),
+                                                       ('Resumo para revisar', 'Estude violência, resistência e heranças culturais.')],
+ 'Território brasileiro e regionalização': [('Introdução ao assunto',
+                                             'Território é uma área organizada por uma sociedade. O território brasileiro é diverso e '
+                                             'extenso.'),
+                                            ('Tópicos principais',
+                                             'Território, região, regionalização, IBGE, regiões geoeconômicas e 4 Brasis.'),
+                                            ('Desenvolvimento do conteúdo',
+                                             'Regionalizar é dividir o espaço por critérios naturais, econômicos, políticos ou culturais '
+                                             'para compreender diferenças.'),
+                                            ('Exemplo para entender melhor', 'O IBGE divide o Brasil em cinco Grandes Regiões.'),
+                                            ('Resumo para revisar', 'Compare os critérios de cada regionalização.')],
+ 'Estados, capitais e rede urbana': [('Introdução ao assunto',
+                                      'O Brasil tem 26 estados e o Distrito Federal. Capitais concentram funções administrativas e '
+                                      'serviços.'),
+                                     ('Tópicos principais', 'Estado, capital, município, metrópole, rede urbana e fluxos.'),
+                                     ('Desenvolvimento do conteúdo',
+                                      'As cidades se conectam por transportes, comércio, saúde, educação e informação. Algumas influenciam '
+                                      'áreas muito maiores.'),
+                                     ('Exemplo para entender melhor',
+                                      'São Paulo, Brasília, Recife, Manaus e Salvador exercem papéis urbanos importantes.'),
+                                     ('Resumo para revisar', 'Revise capitais e funções das cidades.')],
+ 'Grandes Regiões do IBGE': [('Introdução ao assunto', 'As Grandes Regiões do IBGE são Norte, Nordeste, Centro-Oeste, Sudeste e Sul.'),
+                             ('Tópicos principais', 'Estados, localização, características naturais, economia, população e desigualdades.'),
+                             ('Desenvolvimento do conteúdo',
+                              'Essa divisão organiza dados estatísticos e políticas públicas, facilitando comparações regionais.'),
+                             ('Exemplo para entender melhor',
+                              'O Norte tem grande extensão amazônica; o Sudeste é muito urbanizado e industrializado.'),
+                             ('Resumo para revisar', 'Conheça estados e características gerais sem criar estereótipos.')],
+ 'Regiões geoeconômicas': [('Introdução ao assunto', 'As regiões geoeconômicas dividem o Brasil em Amazônia, Nordeste e Centro-Sul.'),
+                           ('Tópicos principais', 'Formação histórica, economia, ocupação, industrialização e fronteiras econômicas.'),
+                           ('Desenvolvimento do conteúdo',
+                            'Essa proposta não segue exatamente limites estaduais; ela destaca dinâmicas econômicas e históricas.'),
+                           ('Exemplo para entender melhor', 'O Centro-Sul concentra maior dinamismo urbano-industrial.'),
+                           ('Resumo para revisar', 'Compare com a divisão oficial do IBGE.')],
+ 'Os 4 Brasis': [('Introdução ao assunto', 'Os 4 Brasis analisam a distribuição desigual de técnica, ciência, informação e redes.'),
+                 ('Tópicos principais', 'Região Concentrada, Centro-Oeste, Nordeste, Amazônica e meio técnico-científico-informacional.'),
+                 ('Desenvolvimento do conteúdo',
+                  'A proposta mostra que infraestrutura, tecnologia, serviços e redes não se distribuem igualmente pelo território.'),
+                 ('Exemplo para entender melhor', 'A Região Concentrada tem maior densidade de redes e atividades modernas.'),
+                 ('Resumo para revisar', 'Associe a proposta à modernização desigual.')],
+ 'População, migrações e diversidade': [('Introdução ao assunto',
+                                         'A população brasileira é diversa e distribuída de forma desigual pelo território.'),
+                                        ('Tópicos principais',
+                                         'Densidade demográfica, migração, êxodo rural, imigração, diversidade e desigualdade.'),
+                                        ('Desenvolvimento do conteúdo',
+                                         'Migrações ocorrem por trabalho, estudo, família, clima, conflitos ou busca por melhores '
+                                         'condições de vida.'),
+                                        ('Exemplo para entender melhor', 'O crescimento de São Paulo recebeu migrantes de várias regiões.'),
+                                        ('Resumo para revisar', 'Relacione migração a causas econômicas, sociais e culturais.')],
+ 'Urbanização, industrialização e serviços': [('Introdução ao assunto',
+                                               'Urbanização é o crescimento das cidades; industrialização é a expansão da produção '
+                                               'industrial.'),
+                                              ('Tópicos principais',
+                                               'Metrópole, periferia, indústria, setor terciário, mobilidade, infraestrutura e '
+                                               'desigualdade urbana.'),
+                                              ('Desenvolvimento do conteúdo',
+                                               'A industrialização atraiu trabalhadores e fortaleceu cidades. O setor de serviços '
+                                               'tornou-se central na vida urbana.'),
+                                              ('Exemplo para entender melhor',
+                                               'Capitais oferecem hospitais, universidades, bancos e serviços especializados.'),
+                                              ('Resumo para revisar', 'Entenda a relação entre indústria, serviços e cidades.')],
+ 'Natureza, biomas e economia': [('Introdução ao assunto',
+                                  'A diversidade natural do Brasil influencia atividades econômicas e formas de ocupação.'),
+                                 ('Tópicos principais',
+                                  'Biomas, clima, relevo, rios, recursos naturais, agropecuária, mineração e impactos ambientais.'),
+                                 ('Desenvolvimento do conteúdo',
+                                  'A economia utiliza recursos naturais, mas pode gerar desmatamento, poluição e perda de biodiversidade.'),
+                                 ('Exemplo para entender melhor',
+                                  'No Cerrado, expansão agropecuária aumenta produção e pressiona vegetação e água.'),
+                                 ('Resumo para revisar', 'Relacione biomas, economia e conservação.')],
+ 'Greetings and personal information': [('Introdução ao assunto',
+                                         'Cumprimentos e informações pessoais são a base da comunicação inicial em inglês.'),
+                                        ('Tópicos principais', 'Hello, hi, good morning, my name is, I am, I am from, I like.'),
+                                        ('Desenvolvimento do conteúdo',
+                                         'O aluno aprende a dizer nome, idade, origem, escola e preferências usando frases curtas.'),
+                                        ('Exemplo para entender melhor', 'My name is Ana. I am from Brazil. I like music.'),
+                                        ('Resumo para revisar', 'Pratique frases sobre você.')],
+ 'Verb to be': [('Introdução ao assunto', 'O verbo to be significa ser ou estar, dependendo do contexto.'),
+                ('Tópicos principais', 'Am, is, are, formas afirmativa, negativa e interrogativa.'),
+                ('Desenvolvimento do conteúdo', 'Usamos am com I, is com he/she/it e are com you/we/they.'),
+                ('Exemplo para entender melhor', 'She is my friend. They are at school. Are you ready?'),
+                ('Resumo para revisar', 'Associe cada pronome à forma correta.')],
+ 'Simple present and routines': [('Introdução ao assunto', 'O simple present fala de hábitos, rotinas, fatos gerais e preferências.'),
+                                 ('Tópicos principais', "Do, does, don't, doesn't, terceira pessoa e advérbios de frequência."),
+                                 ('Desenvolvimento do conteúdo',
+                                  'Com he/she/it, muitos verbos recebem -s ou -es. Perguntas usam do ou does.'),
+                                 ('Exemplo para entender melhor', 'She plays soccer. Do you study every day?'),
+                                 ('Resumo para revisar', 'Observe o sujeito antes de escolher a forma verbal.')],
+ 'School, family and daily vocabulary': [('Introdução ao assunto',
+                                          'Vocabulário de escola, família e rotina permite compreender textos simples.'),
+                                         ('Tópicos principais', 'School, teacher, student, father, mother, homework, breakfast, lunch.'),
+                                         ('Desenvolvimento do conteúdo',
+                                          'Palavras devem ser aprendidas em frases, não apenas em listas isoladas.'),
+                                         ('Exemplo para entender melhor', 'My mother is a teacher. I do my homework after school.'),
+                                         ('Resumo para revisar', 'Organize palavras por tema e crie frases.')],
+ 'Reading strategies': [('Introdução ao assunto', 'Estratégias de leitura ajudam a entender textos em inglês sem traduzir tudo.'),
+                        ('Tópicos principais', 'Cognatos, título, imagens, contexto, palavras-chave e ideia geral.'),
+                        ('Desenvolvimento do conteúdo', 'Cognatos e pistas visuais ajudam a prever o assunto e compreender a mensagem.'),
+                        ('Exemplo para entender melhor', 'Healthy Food com imagem de frutas indica texto sobre alimentação saudável.'),
+                        ('Resumo para revisar', 'Busque a ideia geral antes de traduzir detalhes.')],
+ 'There is / There are and places': [('Introdução ao assunto', 'There is e there are indicam existência.'),
+                                     ('Tópicos principais', 'Singular, plural, lugares, objetos e preposições de lugar.'),
+                                     ('Desenvolvimento do conteúdo',
+                                      'There is é usado no singular; there are, no plural. Preposições localizam objetos.'),
+                                     ('Exemplo para entender melhor', 'There is a book on the table. There are students in the classroom.'),
+                                     ('Resumo para revisar', 'Veja se o substantivo está no singular ou plural.')],
+ "Can / can't and abilities": [('Introdução ao assunto', "Can e can't expressam habilidades, possibilidades e permissões."),
+                               ('Tópicos principais', 'Abilities, affirmative, negative, questions and short answers.'),
+                               ('Desenvolvimento do conteúdo', "Depois de can ou can't, o verbo principal fica na forma base."),
+                               ('Exemplo para entender melhor', "I can swim. She can't drive. Can you dance?"),
+                               ('Resumo para revisar', 'Pratique frases sobre o que consegue fazer.')],
+ 'Short texts and digital communication': [('Introdução ao assunto',
+                                            'Textos curtos em inglês aparecem em perfis, mensagens e e-mails simples.'),
+                                           ('Tópicos principais', 'Profile, message, email, likes, greetings and closing.'),
+                                           ('Desenvolvimento do conteúdo',
+                                            'Esses textos são objetivos e usam frases curtas para comunicar informações básicas.'),
+                                           ('Exemplo para entender melhor', 'Hi, João! I am at school now. See you later!'),
+                                           ('Resumo para revisar', 'Escreva mensagens simples e adequadas ao contexto.')],
+ 'Elementos das artes visuais': [('Introdução ao assunto',
+                                  'Artes visuais usam elementos como linha, cor, forma e textura para criar sentidos.'),
+                                 ('Tópicos principais', 'Ponto, linha, forma, cor, textura, volume, perspectiva e composição.'),
+                                 ('Desenvolvimento do conteúdo',
+                                  'A organização dos elementos visuais produz sensações, emoções e interpretações.'),
+                                 ('Exemplo para entender melhor', 'Cores escuras e linhas diagonais podem sugerir tensão.'),
+                                 ('Resumo para revisar', 'Observe o que aparece e como foi organizado.')],
+ 'Arte indígena e afro-brasileira': [('Introdução ao assunto',
+                                      'A arte indígena e afro-brasileira expressa memória, identidade, espiritualidade e resistência.'),
+                                     ('Tópicos principais',
+                                      'Grafismos, cerâmica, pintura corporal, música, dança, ancestralidade e símbolos.'),
+                                     ('Desenvolvimento do conteúdo',
+                                      'Essas produções possuem significados sociais e culturais, não são apenas decoração.'),
+                                     ('Exemplo para entender melhor',
+                                      'Grafismos indígenas podem indicar pertencimento e relação com a natureza.'),
+                                     ('Resumo para revisar', 'Valorize diversidade e evite generalizações.')],
+ 'Arte medieval, renascentista e brasileira': [('Introdução ao assunto',
+                                                'A história da arte mostra mudanças nas formas de representar o mundo.'),
+                                               ('Tópicos principais',
+                                                'Arte sacra medieval, perspectiva, humanismo, temas religiosos e arte brasileira.'),
+                                               ('Desenvolvimento do conteúdo',
+                                                'A arte medieval valorizou temas religiosos; o Renascimento destacou proporção e figura '
+                                                'humana.'),
+                                               ('Exemplo para entender melhor',
+                                                'Vitrais medievais ensinavam histórias religiosas; pinturas renascentistas usavam '
+                                                'profundidade.'),
+                                               ('Resumo para revisar', 'Relacione estilo artístico e contexto histórico.')],
+ 'Música, ritmo e cultura popular': [('Introdução ao assunto', 'Música combina sons, pausas, ritmo, melodia e timbre.'),
+                                     ('Tópicos principais', 'Ritmo, melodia, timbre, instrumentos, gêneros musicais e cultura popular.'),
+                                     ('Desenvolvimento do conteúdo',
+                                      'Ritmos populares expressam festas, tradições e identidades regionais.'),
+                                     ('Exemplo para entender melhor',
+                                      'Frevo, maracatu, samba, forró e carimbó têm histórias e contextos próprios.'),
+                                     ('Resumo para revisar', 'Escute exemplos e identifique ritmo e instrumentos.')],
+ 'Teatro e expressão corporal': [('Introdução ao assunto', 'Teatro usa corpo, voz, espaço e personagem para representar ações e ideias.'),
+                                 ('Tópicos principais', 'Personagem, cena, improvisação, roteiro, gesto, voz e espaço cênico.'),
+                                 ('Desenvolvimento do conteúdo',
+                                  'O corpo e a voz comunicam emoções, intenções e relações entre personagens.'),
+                                 ('Exemplo para entender melhor', 'Uma cena de feira pode criar vendedores, compradores e conflitos.'),
+                                 ('Resumo para revisar', 'Observe personagem, ação e intenção expressiva.')],
+ 'Dança, corpo e identidade': [('Introdução ao assunto', 'Dança é expressão corporal organizada por ritmo, espaço e cultura.'),
+                               ('Tópicos principais', 'Movimento, coreografia, ritmo, identidade, danças populares e diversidade.'),
+                               ('Desenvolvimento do conteúdo', 'Cada dança tem origem, significado e relação com grupos sociais.'),
+                               ('Exemplo para entender melhor', 'Frevo, quadrilha e samba de roda expressam culturas brasileiras.'),
+                               ('Resumo para revisar', 'Relacione dança ao contexto cultural.')],
+ 'Patrimônio cultural material e imaterial': [('Introdução ao assunto',
+                                               'Patrimônio cultural reúne bens, práticas e saberes importantes para a memória coletiva.'),
+                                              ('Tópicos principais',
+                                               'Patrimônio material, imaterial, memória, preservação, festas, saberes e lugares.'),
+                                              ('Desenvolvimento do conteúdo',
+                                               'Material inclui construções e objetos; imaterial inclui festas, músicas, receitas e modos '
+                                               'de fazer.'),
+                                              ('Exemplo para entender melhor',
+                                               'Um centro histórico é material; uma festa popular pode ser imaterial.'),
+                                              ('Resumo para revisar', 'Diferencie material e imaterial e explique a preservação.')],
+ 'Projeto artístico autoral': [('Introdução ao assunto', 'Projeto artístico autoral é uma criação planejada para expressar ideias.'),
+                               ('Tópicos principais', 'Tema, intenção, técnica, materiais, processo criativo, registro e apresentação.'),
+                               ('Desenvolvimento do conteúdo', 'O artista escolhe recursos e organiza etapas para comunicar uma mensagem.'),
+                               ('Exemplo para entender melhor', 'Um cartaz ambiental pode usar colagem, desenho e frases curtas.'),
+                               ('Resumo para revisar', 'Explique o que quis comunicar e quais escolhas fez.')],
+ 'Capacidades físicas e movimento': [('Introdução ao assunto',
+                                      'Capacidades físicas são qualidades do corpo usadas em movimentos e esportes.'),
+                                     ('Tópicos principais',
+                                      'Força, resistência, velocidade, flexibilidade, coordenação, equilíbrio e agilidade.'),
+                                     ('Desenvolvimento do conteúdo',
+                                      'Cada capacidade ajuda em ações diferentes, como correr, saltar, equilibrar e coordenar gestos.'),
+                                     ('Exemplo para entender melhor',
+                                      'No futebol, usa-se velocidade, resistência, equilíbrio e coordenação.'),
+                                     ('Resumo para revisar', 'Associe cada capacidade a movimentos reais.')],
+ 'Esportes coletivos e regras': [('Introdução ao assunto', 'Esportes coletivos envolvem cooperação com a equipe e oposição ao adversário.'),
+                                 ('Tópicos principais', 'Fundamentos, tática, regras, arbitragem, cooperação e jogo limpo.'),
+                                 ('Desenvolvimento do conteúdo', 'Regras organizam o jogo, reduzem conflitos e garantem segurança.'),
+                                 ('Exemplo para entender melhor', 'No voleibol, a equipe organiza recepção, levantamento e ataque.'),
+                                 ('Resumo para revisar', 'Diferencie fundamento técnico, estratégia e regra.')],
+ 'Jogos, brincadeiras e cultura corporal': [('Introdução ao assunto',
+                                             'Jogos e brincadeiras fazem parte da cultura corporal e das tradições sociais.'),
+                                            ('Tópicos principais',
+                                             'Jogos populares, tradicionais, cooperativos, regras, adaptação e lazer.'),
+                                            ('Desenvolvimento do conteúdo',
+                                             'Brincadeiras variam por região e podem ser adaptadas para incluir todos.'),
+                                            ('Exemplo para entender melhor',
+                                             'Queimada, pega-pega e amarelinha podem ter regras diferentes em cada lugar.'),
+                                            ('Resumo para revisar', 'Observe regras, objetivos e contexto cultural.')],
+ 'Ginástica e consciência corporal': [('Introdução ao assunto',
+                                       'Ginástica desenvolve postura, força, flexibilidade, equilíbrio e controle corporal.'),
+                                      ('Tópicos principais', 'Alongamento, postura, equilíbrio, rolamento, saltos, apoios e segurança.'),
+                                      ('Desenvolvimento do conteúdo',
+                                       'Consciência corporal é perceber limites, alinhamento e possibilidades de movimento.'),
+                                      ('Exemplo para entender melhor',
+                                       'Aquecimento e orientação reduzem riscos antes de uma sequência de ginástica.'),
+                                      ('Resumo para revisar', 'Relacione movimento, segurança e percepção corporal.')],
+ 'Lutas, respeito e autocontrole': [('Introdução ao assunto',
+                                     'Lutas são práticas corporais com técnicas, regras, respeito e autocontrole.'),
+                                    ('Tópicos principais', 'Ataque, defesa, esquiva, equilíbrio, disciplina, segurança e ética.'),
+                                    ('Desenvolvimento do conteúdo',
+                                     'Luta orientada por regras não é violência; exige controle da força e respeito ao colega.'),
+                                    ('Exemplo para entender melhor', 'Na capoeira, luta, música, jogo e cultura aparecem juntos.'),
+                                    ('Resumo para revisar', 'Explique a diferença entre luta e agressão.')],
+ 'Danças brasileiras e diversidade cultural': [('Introdução ao assunto', 'Danças brasileiras expressam a diversidade cultural do país.'),
+                                               ('Tópicos principais',
+                                                'Frevo, maracatu, samba, quadrilha, carimbó, danças indígenas e afro-brasileiras.'),
+                                               ('Desenvolvimento do conteúdo',
+                                                'Cada dança possui história, música, figurino, movimentos e significados.'),
+                                               ('Exemplo para entender melhor',
+                                                'O frevo usa passos rápidos e sombrinha; a quadrilha liga-se às festas juninas.'),
+                                               ('Resumo para revisar', 'Associe dança, região, ritmo e contexto.')],
+ 'Saúde, alimentação e atividade física': [('Introdução ao assunto',
+                                            'Saúde envolve hábitos de movimento, alimentação, sono, hidratação e bem-estar.'),
+                                           ('Tópicos principais',
+                                            'Atividade física, sedentarismo, alimentação equilibrada, sono e prevenção.'),
+                                           ('Desenvolvimento do conteúdo',
+                                            'Exercícios fortalecem corpo e disposição; alimentação variada fornece energia e nutrientes.'),
+                                           ('Exemplo para entender melhor',
+                                            'Pouco sono, pouca água e sedentarismo podem causar cansaço e baixa concentração.'),
+                                           ('Resumo para revisar', 'Relacione hábitos diários à qualidade de vida.')],
+ 'Inclusão, cooperação e ética no esporte': [('Introdução ao assunto',
+                                              'Inclusão no esporte significa permitir a participação de todos com respeito às diferenças.'),
+                                             ('Tópicos principais',
+                                              'Adaptação, acessibilidade, cooperação, respeito, empatia e jogo limpo.'),
+                                             ('Desenvolvimento do conteúdo',
+                                              'Regras e materiais podem ser adaptados para garantir participação e segurança.'),
+                                             ('Exemplo para entender melhor',
+                                              'Uma bola maior ou tempo diferente pode facilitar a participação de colegas.'),
+                                             ('Resumo para revisar', 'Explique como adaptar atividades para incluir todos.')]}
+
+
+def material_fallback(subject_name, title, objective):
+    return [
+        ("Introdução ao assunto", f"O tema desta aula é {title}. Ele faz parte do estudo de {subject_name} e deve ser compreendido a partir de conceitos, exemplos e relações com situações reais."),
+        ("Tópicos principais", "Os pontos principais são os conceitos centrais do tema, o vocabulário específico da matéria, exemplos de aplicação e relação com conteúdos anteriores."),
+        ("Desenvolvimento do conteúdo", f"Para desenvolver o assunto, observe como {title.lower()} aparece em textos, problemas, mapas, experiências, práticas ou situações do cotidiano. O mais importante é entender o significado do conteúdo e saber explicá-lo."),
+        ("Exemplo para entender melhor", "Um exemplo simples é analisar uma situação real relacionada ao tema e identificar quais conceitos da aula ajudam a compreendê-la."),
+        ("Resumo para revisar", "Para revisar, registre as palavras-chave, explique o assunto com suas próprias palavras e resolva questões relacionadas ao tema.")
+    ]
 
 def lesson_sections(s,l):
-    if l["title"] in EXACT_MATERIAL:
-        return EXACT_MATERIAL[l["title"]]
-    g1, g2 = SUBJECT_GUIDES.get(s["id"], SUBJECT_GUIDES["historia"])
-    return [("Primeira ideia da aula", f"Nesta semana, o estudo será sobre {l['title']}. A aula foi organizada para oferecer uma primeira compreensão do tema, com linguagem simples, exemplos e perguntas orientadoras. Antes de resolver exercícios, leia o material buscando entender o significado das palavras principais e a relação do tema com situações reais."), ("Objetivo de aprendizagem", f"O objetivo é: {l['objective']} Ao final da aula, o aluno deve conseguir explicar o assunto com suas próprias palavras, reconhecer exemplos e resolver questões básicas sobre o conteúdo."), ("Como pensar sobre o conteúdo", g1), ("Estratégia de estudo", g2), ("Exemplo didático", f"Imagine uma situação de prova em que o enunciado apresenta um caso, imagem, gráfico, texto ou problema relacionado a {l['title']}. A primeira etapa é identificar o que está sendo pedido. Depois, destaque as informações importantes, elimine alternativas incoerentes e justifique a resposta escolhida."), ("O que observar na revisão", f"Durante a revisão, verifique se você domina três pontos: o conceito principal de {l['title']}, um exemplo prático e uma explicação curta sobre por que esse tema é importante dentro de {s['nome']}.")]
+    return MATERIAL_DIDATICO.get(l["title"], material_fallback(s["nome"], l["title"], l["objective"]))
 
 def lesson_text(s,l):
     return [p for _, p in lesson_sections(s,l)]
@@ -230,15 +833,19 @@ BASE='''<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><meta name
 .password-wrapper input{padding-right:52px!important}
 .eye-toggle{
     position:absolute;right:10px;top:50%;transform:translateY(-50%);
-    border:0;background:transparent;cursor:pointer;font-size:20px;
+    border:0;background:transparent;cursor:pointer;
     width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
-    color:#334155
+    color:#475569;padding:0
 }
-.eye-toggle:hover{background:#e2e8f0}
+.eye-toggle svg{width:21px;height:21px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.eye-toggle:hover{background:#e2e8f0;color:#0f172a}
 
 </style></head><body><header class="top"><nav class="nav"><a class="brand" href="{{ url_for('dashboard') if user else url_for('login') }}"><span class="mark">🎓</span><span>App 7º Ano BNCC</span></a><div class="links">{% if user %}<a href="{{ url_for('dashboard') }}">Acompanhamento</a><a href="{{ url_for('subjects') }}">Matérias</a><a href="{{ url_for('change_password') }}">Alterar senha</a>{% if user.role=="admin" %}<a href="{{ url_for('admin') }}">Admin</a><a href="{{ url_for('admin_approvals') }}">Aprovações</a><a href="{{ url_for('admin_delete_requests') }}">Solicitações</a>{% else %}<a href="{{ url_for('request_account_deletion') }}">Solicitar exclusão</a>{% endif %}<a href="{{ url_for('logout') }}">Sair</a>{% else %}<a href="{{ url_for('login') }}">Login</a><a href="{{ url_for('register') }}">Cadastro</a>{% endif %}</div></nav></header>{{ body|safe }}
 <script>
 document.addEventListener("DOMContentLoaded", function(){
+    const eyeOpenIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>`;
+    const eyeOffIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"></path><path d="M10.6 10.6A3 3 0 0 0 13.4 13.4"></path><path d="M9.9 4.2A10.5 10.5 0 0 1 12 4c6.5 0 10 8 10 8a17.8 17.8 0 0 1-3.1 4.1"></path><path d="M6.2 6.2C3.5 8.1 2 12 2 12s3.5 8 10 8a10.6 10.6 0 0 0 5-1.2"></path></svg>`;
+
     const passwordInputs = document.querySelectorAll('input[type="password"]');
     passwordInputs.forEach(function(input, index){
         if(input.dataset.eyeReady === "1") return;
@@ -254,12 +861,12 @@ document.addEventListener("DOMContentLoaded", function(){
         btn.className = "eye-toggle";
         btn.setAttribute("aria-label", "Mostrar senha");
         btn.setAttribute("title", "Mostrar senha");
-        btn.innerHTML = "👁️";
+        btn.innerHTML = eyeOpenIcon;
 
         btn.addEventListener("click", function(){
             const showing = input.type === "text";
             input.type = showing ? "password" : "text";
-            btn.innerHTML = showing ? "👁️" : "🙈";
+            btn.innerHTML = showing ? eyeOpenIcon : eyeOffIcon;
             btn.setAttribute("aria-label", showing ? "Mostrar senha" : "Ocultar senha");
             btn.setAttribute("title", showing ? "Mostrar senha" : "Ocultar senha");
             input.focus();

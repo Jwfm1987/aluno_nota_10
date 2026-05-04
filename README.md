@@ -92,3 +92,10 @@ Inclui material de leitura mais detalhado por aula, alinhamento das alternativas
 - Campos de senha agora possuem botão de olho para mostrar/ocultar a senha.
 - O recurso funciona no login, cadastro, alteração de senha e edição de usuários pelo administrador.
 - O botão não salva nem revela senhas antigas; apenas permite visualizar o que está sendo digitado no campo atual.
+
+## Atualização v8
+
+- Botão de olho dos campos de senha substituído por ícones SVG no padrão usado pela maioria dos sites.
+- Material de leitura das aulas reescrito em formato mais próximo de livro didático.
+- Cada aula agora vai direto ao assunto, com introdução, tópicos principais, desenvolvimento, exemplo e resumo.
+- O texto deixou de focar em metodologia de estudo e passou a explicar o conteúdo específico da aula.
